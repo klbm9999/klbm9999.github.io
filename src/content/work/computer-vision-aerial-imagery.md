@@ -2,7 +2,7 @@
 title: Production computer vision on aerial imagery
 order: 1
 showDates: true
-tags: [PyTorch, OpenCV, U-Net, DINO, YOLO, SAM]
+tags: [PyTorch, PyTorch Lightning, OpenCV, rasterio]
 ---
 
 As Senior ML engineer, I built the storm and hail damage detection models and owned the data strategy, annotation standards, training, benchmarking and deployment into the product.
