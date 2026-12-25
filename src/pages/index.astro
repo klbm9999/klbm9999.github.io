@@ -18,7 +18,7 @@ const featured = await Promise.all(
 );
 const otherPapers = papers.filter((p) => !p.data.featured);
 const projects = (await getCollection('projects', (p) => p.data.visible)).sort(byOrder);
-const posts = (await getCollection('writing')).sort(byOrder);
+const posts = (await getCollection('writing', (p) => p.data.status !== 'hidden')).sort(byOrder);
 
 const { research, education } = profile;
 const description = `${profile.headline} ${profile.name}, ${profile.location}.`;
@@ -58,7 +58,7 @@ const description = `${profile.headline} ${profile.name}, ${profile.location}.`;
                 <Content />
               </div>
               {entry.data.tags.length > 0 && (
-                <ul class="tags" aria-label="Tools and models">
+                <ul class="tags" aria-label="Tools">
                   {entry.data.tags.map((tag) => (
                     <li>{tag}</li>
                   ))}
@@ -130,28 +130,32 @@ const description = `${profile.headline} ${profile.name}, ${profile.location}.`;
       </ul>
     </section>
 
-    <section id="writing" aria-labelledby="writing-title">
-      <h2 id="writing-title">Writing</h2>
-      <ul class="posts">
-        {
-          posts.map((post) => (
-            <li>
-              <h3>
-                {post.data.status === 'published' ? (
-                  <a href={`/writing/${post.id}/`}>{post.data.title}</a>
-                ) : (
-                  <>
-                    <span class="post-title">{post.data.title}</span>
-                    <span class="soon">Coming soon</span>
-                  </>
-                )}
-              </h3>
-              <p>{post.data.teaser}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+    {
+      posts.length > 0 && (
+        <section id="writing" aria-labelledby="writing-title">
+          <h2 id="writing-title">Writing</h2>
+          <ul class="posts">
+            {
+              posts.map((post) => (
+                <li>
+                  <h3>
+                    {post.data.status === 'published' ? (
+                      <a href={`/writing/${post.id}/`}>{post.data.title}</a>
+                    ) : (
+                      <>
+                        <span class="post-title">{post.data.title}</span>
+                        <span class="soon">Coming soon</span>
+                      </>
+                    )}
+                  </h3>
+                  <p>{post.data.teaser}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      )
+    }
 
     <section id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>

@@ -12,11 +12,14 @@ export function availabilityLine(): string {
   return `${profile.location} · ${profile.availability} · looking for ${roles} roles, especially on ${profile.focus}.`;
 }
 
-/** "Granular AI · 2022 - Present · AI technical lead since 2024, ML engineer 2022-2023" */
+/** "Granular AI · 2022 - 2026 · CTO 2025-2026, ..., ML engineer 2022-2023" ("Present" and "since" while ongoing) */
 export function employmentLine(): string {
-  const { name, start, roles } = profile.employer;
+  type Span = { start: number; end?: number };
+  // Widened from the literal profile type so an ongoing role or employer (no end) still type-checks.
+  const { name, start, end, roles }: Span & { name: string; roles: readonly (Span & { title: string })[] } =
+    profile.employer;
   const roleText = roles
-    .map((role) => ('end' in role ? `${role.title} ${role.start}-${role.end}` : `${role.title} since ${role.start}`))
+    .map((role) => (role.end ? `${role.title} ${role.start}-${role.end}` : `${role.title} since ${role.start}`))
     .join(', ');
-  return `${name} · ${start} - Present · ${roleText}`;
+  return `${name} · ${start} - ${end ?? 'Present'} · ${roleText}`;
 }

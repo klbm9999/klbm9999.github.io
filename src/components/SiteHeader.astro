@@ -1,5 +1,9 @@
 ---
+import { getCollection } from 'astro:content';
 import { profile } from '../data/profile';
+
+// The home page drops the Writing section while every post is hidden.
+const hasWriting = (await getCollection('writing', (p) => p.data.status !== 'hidden')).length > 0;
 
 // On the home page the section links are plain fragments; elsewhere they
 // point back to the home page.
@@ -12,7 +16,7 @@ const base = Astro.url.pathname === '/' ? '' : '/';
     <nav aria-label="Sections">
       <a href={`${base}#work`}>Work</a>
       <a href={`${base}#research`}>Research</a>
-      <a href={`${base}#writing`}>Writing</a>
+      {hasWriting && <a href={`${base}#writing`}>Writing</a>}
       <a href={`${base}#projects`}>Projects</a>
       <a href={profile.links.resume}>Resume</a>
       <a href={`${base}#contact`}>Contact</a>
