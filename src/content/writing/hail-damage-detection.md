@@ -1,6 +1,6 @@
 ---
-status: coming-soon
+status: hidden
 title: Detecting hail damage from aerial imagery
-teaser: 'How the hail-damage detection work at Granular AI came together: 15,000 damage images drawn from about 200k source images and labelled by trained expert annotators in an in-house labelling tool, and the U-Net, DINO, YOLO and SAM models behind it.'
+teaser: 'How the storm and hail damage detection work at Granular AI came together: a large damage-image dataset labelled by expert annotators in an in-house tool, and the models trained, evaluated and deployed on it.'
 order: 1
 ---

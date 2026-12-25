@@ -48,6 +48,13 @@ const projects = defineCollection({
 const writing = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/writing' }),
   schema: z.discriminatedUnion('status', [
+    // A hidden post is kept in the repo but appears nowhere on the site.
+    z.object({
+      status: z.literal('hidden'),
+      title: z.string(),
+      teaser: z.string(),
+      order: z.number().int(),
+    }),
     z.object({
       status: z.literal('coming-soon'),
       title: z.string(),
